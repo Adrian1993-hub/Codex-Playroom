@@ -1,0 +1,6 @@
+target/
+rust-kernel/supersurvey_calc/target/
+rust-kernel/supersurvey_calc/target*/
+build/cargo-target/
+*.tmp
+*.log
