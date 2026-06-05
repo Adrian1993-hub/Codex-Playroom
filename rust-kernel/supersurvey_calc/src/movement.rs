@@ -55,11 +55,7 @@ impl FromStr for MovementRole {
     type Err = KernelError;
 
     fn from_str(input: &str) -> KernelResult<Self> {
-        let normalized = input
-            .trim()
-            .to_ascii_uppercase()
-            .replace('-', "_")
-            .replace(' ', "_");
+        let normalized = input.trim().to_ascii_uppercase().replace(['-', ' '], "_");
         match normalized.as_str() {
             "RECEIVING" => Ok(MovementRole::Receiving),
             "DELIVERY" => Ok(MovementRole::Delivery),
