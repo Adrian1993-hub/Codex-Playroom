@@ -2,7 +2,7 @@ use crate::conversions::convert_volume;
 use crate::error::{KernelError, KernelErrorCode, KernelResult};
 use crate::precision::{round_decimal, PrecisionConfiguration};
 use crate::trace::{CalculationScope, CalculationTrace, TraceStep};
-use crate::units::{VolumeUnit, WeightUnit};
+use crate::units::WeightUnit;
 use crate::value::{UnitValue, VolumeValue, WeightValue};
 use rust_decimal::Decimal;
 use rust_decimal_macros::dec;
@@ -19,7 +19,7 @@ pub struct QuantityChainInputs {
     pub wcf: Decimal,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct QuantityChainResult {
     pub gov: VolumeValue,
     pub gsv: VolumeValue,
@@ -113,12 +113,12 @@ pub fn calculate_basic_quantity_chain(
             "Calculate GSV",
             json!({"gov_basis": if precision.intermediate_rounding { gov.value.to_string() } else { raw_gov.to_string() }, "vcf": inputs.vcf.to_string()}),
             json!({"gsv_unrounded": gsv_unrounded.to_string(), "gsv": gsv}),
-        ).with_formula("GSV = GOV × VCF"));
+        ).with_formula("GSV = GOV x VCF"));
         trace.push(TraceStep::new(
             "Calculate Weight Air",
             json!({"gsv_basis": if precision.intermediate_rounding { gsv.value.to_string() } else { gsv_unrounded.to_string() }, "wcf": inputs.wcf.to_string()}),
             json!({"weight_unrounded": weight_unrounded.to_string(), "weight_air": weight_air}),
-        ).with_formula("Weight Air = GSV × WCF"));
+        ).with_formula("Weight Air = GSV x WCF"));
         Some(trace)
     } else {
         None

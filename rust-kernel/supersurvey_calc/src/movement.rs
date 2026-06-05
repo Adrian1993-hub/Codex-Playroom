@@ -126,7 +126,7 @@ pub struct TankMovementResult {
     pub warnings: Vec<MovementWarning>,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct MovementSetResult {
     pub role: MovementRole,
     pub tank_results: Vec<TankMovementResult>,

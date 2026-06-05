@@ -7,7 +7,6 @@ use crate::quantity_chain::{
 use crate::trace::CalculationScope;
 use crate::units::VolumeUnit;
 use crate::value::UnitValue;
-use rust_decimal::Decimal;
 use serde::{Deserialize, Serialize};
 use std::str::FromStr;
 
@@ -84,6 +83,7 @@ impl CalculationRequestDTO {
             observed_volume_decimals: self.observed_volume_decimals,
             standard_volume_decimals: self.standard_volume_decimals,
             weight_decimals: self.weight_decimals,
+            aggregate_from_unrounded: false,
             rounding_rule,
         };
         Ok((domain_inputs, precision_config, scope))
